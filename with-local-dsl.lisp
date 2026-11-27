@@ -34,9 +34,9 @@
 	      (dec nil))
 	     (t
 	      (whole-sym (gensym))
-	      (dec `(declare (ignorable ,whole-sym)))))
+	      (dec `((declare (ignorable ,whole-sym))))))
     `(lambda+ ((&whole ,whole-sym &ign ,@lambda-list))
-       ,dec
+       ,@dec
        ,@body)))
 
 (defmacro with-local-dsl (bindings &body body)
