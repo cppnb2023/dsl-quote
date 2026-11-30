@@ -199,6 +199,5 @@ Using with `spinneret` and `parenscript`:
 Currently, it can be used by cloning the repository and configuring it in ASDF:
 
 ```lisp
-(push #p"~/path/to/dsl-quote/" asdf:*central-registry*)
-(asdf:load-system "dsl-quote")
+(ql:quickload :dsl-quote)
 ```

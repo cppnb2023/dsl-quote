@@ -183,6 +183,5 @@
 ## 安装
 目前可以通过克隆仓库并在 ASDF 中配置使用：
 ```lisp
-(push #p"~/path/to/dsl-quote/" asdf:*central-registry*)
-(asdf:load-system "dsl-quote")
+(ql:quickload :dsl-quote)
 ```
