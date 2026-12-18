@@ -4,8 +4,6 @@
   :license "MIT"
   :version "0.1"
   :serial t
-  :depends-on ("alexandria" "iterate" "anaphora" "let-plus")
+  :depends-on ("alexandria")
   :components ((:file "package")
-	       (:file "dsl-quote")
-	       (:file "with-local-dsl")
-	       (:file "define-prompt")))
+	       (:file "dsl-quote")))
