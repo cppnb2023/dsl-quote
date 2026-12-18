@@ -1,5 +1,5 @@
 (defpackage :dsl-quote
-  (:use :cl :alexandira)
+  (:use :cl :alexandria)
   (:export #:compile-progn
 	   #:define-dsl
 	   #:with-dsl-combination))
