@@ -7,18 +7,20 @@
 
 (defmacro define-dsl (name lambda-list &body body)
   (let ((macro-name (symbolicate 'dsl- name))
-	(hash (symbolicate '*% name '-hash*))
+	(hash (symbolicate '* name '-hash*))
 	(defname (symbolicate 'def name)))
     `(progn
-       (defparameter ,hash (make-hash-table))
+       (eval-when (:compile-toplevel :load-toplevel :execute)
+	 (defparameter ,hash (make-hash-table)))
        (defmacro ,macro-name ,lambda-list
 	 `(macrolet ,(loop for k being the hash-keys in ,hash
 			     using (hash-value v)
 			   collect `(,k ,@v))
 	    ,(progn ,@body)))
        (defmacro ,defname (name lambda-list &body body)
-	 (setf (gethash name ,hash) `(,lambda-list ,@body))
-	 `',name)
+	 `(eval-when (:compile-toplevel :load-toplevel :execute)
+	    (setf (gethash ',name ,',hash) `(,',lambda-list ,@',body))
+	    ',name))
        ',name)))
 
 (defmacro with-dsl-combination (dsl-lst &body body)
