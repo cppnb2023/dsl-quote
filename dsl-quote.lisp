@@ -15,12 +15,15 @@
        (defmacro ,macro-name ,lambda-list
 	 `(macrolet ,(loop for k being the hash-keys in ,hash
 			     using (hash-value v)
-			   collect `(,k ,@v))
+			   collect `(,k (&body body &environment env)
+					(macroexpand (cons ',v body) env)))
 	    ,(progn ,@body)))
        (defmacro ,defname (name lambda-list &body body)
-	 `(eval-when (:compile-toplevel :load-toplevel :execute)
-	    (setf (gethash ',name ,',hash) `(,',lambda-list ,@',body))
-	    ',name))
+	 (let ((macro (gensym (concatenate 'string (symbol-name name) "-"))))
+	   `(eval-when (:compile-toplevel :load-toplevel :execute)
+	      (defmacro ,macro ,lambda-list ,@body)
+	      (setf (gethash ',name ,',hash) ',macro)
+	      ',name)))
        ',name)))
 
 (defmacro with-dsl-combination (dsl-lst &body body)
@@ -29,3 +32,13 @@
 	      `(,@',(ensure-cons outer) ,,inner))))
     (reduce #'-> dsl-lst :from-end t
 			 :initial-value `'(progn ,@body))))
+
+(defmacro dslexpand-1 (form &environment env)
+  (multiple-value-bind (result expand-p)
+      (macroexpand-1 form env)
+    `(values ',result ',expand-p)))
+
+(defmacro dslexpand (form &environment env)
+  (multiple-value-bind (result expand-p)
+      (macroexpand form env)
+    `(values ',result ',expand-p)))
